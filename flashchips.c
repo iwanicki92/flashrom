@@ -102,6 +102,7 @@ const struct flashchip flashchips[] = {
 #include "flashchips/nantronics.c"
 #include "flashchips/pmc.c"
 #include "flashchips/puya.c"
+#include "flashchips/qemu.c"
 #include "flashchips/sst.c"
 #include "flashchips/st.c"
 #include "flashchips/sanyo.c"

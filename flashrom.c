@@ -1048,6 +1048,7 @@ static write_func_t *lookup_write_func_ptr(const struct flashchip *chip)
 		case SPI_WRITE_AT45DB: return &spi_write_at45db;
 		case WRITE_28SF040: return &write_28sf040;
 		case WRITE_82802AB: return &write_82802ab;
+		case WRITE_QEMU_PFLASH: return &write_qemu_pflash;
 		case WRITE_EN29LV640B: return &write_en29lv640b;
 		case EDI_CHIP_WRITE: return &edi_chip_write;
 #ifdef FLASHROM_TEST
@@ -1240,6 +1241,7 @@ static probe_func_t *lookup_probe_func_ptr(const struct flashchip *chip)
 		case PROBE_EDI_KB9542GF: return &edi_probe_kb9542gf;
 		case PROBE_AT82802AB: return &probe_82802ab;
 		case PROBE_W29EE011: return &probe_w29ee011;
+		case PROBE_QEMU_PFLASH: return &probe_qemu_pflash;
 		case PROBE_EN29LV640B: return &probe_en29lv640b;
 		case PROBE_SPI_AT25F: return &probe_spi_at25f;
 		case PROBE_SPI_AT45DB: return &probe_spi_at45db;

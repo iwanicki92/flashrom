@@ -861,8 +861,25 @@ static int enable_flash_ich8(const struct programmer_cfg *cfg, struct pci_dev *d
 	return enable_flash_ich_spi(cfg, dev, CHIPSET_ICH8, 0xdc);
 }
 
+/* Subsystem IDs that QEMU gives to the devices it emulates (Red Hat, Inc.) */
+#define QEMU_SUBSYSTEM_VENDOR_ID	0x1af4
+#define QEMU_SUBSYSTEM_ID		0x1100
+
 static int enable_flash_ich9(const struct programmer_cfg *cfg, struct pci_dev *dev, const char *name)
 {
+	/*
+	 * The QEMU q35 machine emulates the ICH9 LPC bridge, but not its SPI
+	 * controller. Its flash is a memory-mapped CFI device instead. A
+	 * virtual machine has no EC, so the laptop check does not apply.
+	 */
+	if (pci_read_word(dev, PCI_SUBSYSTEM_VENDOR_ID) == QEMU_SUBSYSTEM_VENDOR_ID &&
+	    pci_read_word(dev, PCI_SUBSYSTEM_ID) == QEMU_SUBSYSTEM_ID) {
+		msg_pdbg("QEMU detected, not using the ICH9 SPI controller.\n");
+		internal_buses_supported = BUS_FWH;
+		cfg->bcfg->laptop_ok = true;
+		return 0;
+	}
+
 	return enable_flash_ich_spi(cfg, dev, CHIPSET_ICH9, 0xdc);
 }
 

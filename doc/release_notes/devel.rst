@@ -106,6 +106,22 @@ SPI flash of the Socionext SynQuacer DeveloperBox for recovery. The board is
 end-of-life with a negligible install base, so nothing in current use depends
 on it.
 
+Chipset updates
+===============
+
+QEMU q35 machine
+----------------
+
+The ``internal`` programmer reads, writes and erases the flash of the QEMU
+q35 machine, the device given with ``-drive if=pflash``. QEMU emulates the
+ICH9 LPC bridge of that machine but not its SPI controller, so flashrom no
+longer tries to use the controller there. The flash is found as
+``QEMU pflash (cfi.pflash01)``, sized from its CFI query table.
+
+Only the first pflash unit is reached, the one that ends at 4 GiB. With split
+OVMF images that is the code image, and the variable store in the second unit
+is out of reach. Erasing or writing a unit given with ``readonly=on`` fails.
+
 Platform support
 ================
 

@@ -91,6 +91,7 @@ srcs = files(
   'print.c',
   'programmer.c',
   'programmer_table.c',
+  'qemu_pflash.c',
   'read_extended.c',
   's25f.c',
   'sfdp.c',

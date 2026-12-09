@@ -82,6 +82,10 @@ int erase_block_82802ab(struct flashctx *flash, unsigned int page, unsigned int 
 int write_82802ab(struct flashctx *flash, const uint8_t *buf, unsigned int start, unsigned int len);
 blockprotect_func_t *lookup_82802ab_blockprotect_func_ptr(const struct flashchip *const chip);
 
+/* qemu_pflash.c */
+int probe_qemu_pflash(struct flashctx *flash);
+int write_qemu_pflash(struct flashctx *flash, const uint8_t *buf, unsigned int start, unsigned int len);
+
 /* jedec.c */
 uint8_t oddparity(uint8_t val);
 void toggle_ready_jedec(const struct flashctx *flash, chipaddr dst);
